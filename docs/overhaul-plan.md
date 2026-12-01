@@ -14,6 +14,10 @@ The ML phase doubles as the UT Austin MSDS capstone.
 
 **The product question:** _For any regeneration project, did the land's water and carbon behavior change compared with similar land nearby that wasn't regenerated, and by how much (with uncertainty)?_
 
+**How to build it:** this plan is executed mostly by AI coding agents under Rye's direction. Section 11 is the agent build protocol (repo files, session routine, acceptance criteria, review, boundaries, what Rye must own personally). Section 12 assesses the deliberately "big-data" choices and gives a scaled-down mode. Read both before starting M0.
+
+**Not in scope (v1):** user accounts or logins; user-uploaded projects; mobile apps; real-time alerts to end users; Kubernetes; multi-region deployment; paid data sources; rewriting the existing 3D story simulations.
+
 ---
 
 ## 1. Where EarthPulse is today (starting point)
@@ -296,9 +300,9 @@ Report (paper format), model card, ATBD for EP-TILL, reproducible notebooks plus
 
 | # | Milestone | Duration (part-time, ~8–10 h/week) | Done when |
 |---|---|---|---|
-| **M0** | Repo restructure + tooling | 1–2 weeks | Monorepo layout, `uv`/`pnpm` lockfiles, pre-commit, GitHub Actions running lint + tests on PR; current site still deploys unchanged |
+| **M0** | Repo restructure + tooling + agent harness | 1–2 weeks | Monorepo layout, `uv`/`pnpm` lockfiles, pre-commit, GitHub Actions running lint + tests on PR; agent files from 11.1 in place (`CLAUDE.md`, `features.json`, `progress.md`, `init.sh`, fixtures, reviewer agent, settings/hooks); current site still deploys unchanged |
 | **M1** | Pipeline MVP, local | 3–4 weeks | Dagster runs locally for 3 pilot projects (White Oak Pastures, Loess Plateau, one more with a polygon): STAC ingest → masking → NDVI/LST monthly composites → COG + Zarr + STAC items; asset checks pass/fail correctly; golden-file test in CI |
-| **M2** | Cloud deploy | 2–3 weeks | Terraform creates S3, RDS/PostGIS, ECS services (Dagster, FastAPI, TiTiler); nightly sensor processing new scenes; alerts on failure; AWS Budget alarm; runbook v1 |
+| **M2** | Cloud deploy (lean profile, section 12.3) | 2–3 weeks | Terraform creates S3, the database (DuckDB/GeoParquet or a small RDS PostGIS, per ADR), API + TiTiler (Lambda or scale-to-zero), scheduled Dagster jobs; nightly sensor processing new scenes; alerts on failure; AWS Budget alarm; runbook v1; monthly cost under $15 |
 | **M3** | New web app v1 | 3–4 weeks | Explore map with raster layers from TiTiler; project pages with time series from the API; Status page; Lighthouse ≥ 90; deployed to Cloudflare Pages alongside legacy pages |
 | **M4** | Performance pass | 1–2 weeks | Latency, throughput and cost targets measured and published; one profiled-and-fixed bottleneck written up |
 | **M5** | Remaining products | 3–4 weeks | EP-ET, EP-SM, EP-PRECIP, EP-CTX live with checks and ATBD drafts |
@@ -327,3 +331,134 @@ Report (paper format), model card, ATBD for EP-TILL, reproducible notebooks plus
 - **Scope**: migrate pages gradually; don't rewrite the 3D simulations; don't build Kubernetes until there is a reason.
 - **Licensing**: record the license of every input dataset in its STAC metadata and on product pages; check label-data licenses before publishing derived maps.
 - **Commits**: small PRs with tests; `main` always deployable.
+
+---
+
+## 11. Agent build protocol
+
+Sources: Anthropic, "Effective harnesses for long-running agents" and "Harness design for long-running apps"; Claude Code best practices docs; Addy Osmani, "How to write a good spec for AI agents"; GitHub Spec Kit. The core lessons: agents start each session with no memory, declare victory early, mark work done without testing, try to build too much at once, and grade their own work too kindly. Each rule below counters one of those.
+
+### 11.1 Files the repo must have (created in M0)
+| File | Purpose |
+|---|---|
+| `CLAUDE.md` (and `AGENTS.md` symlink/copy for other tools) | Under ~150 lines. Only what an agent can't learn by reading code: exact commands (`uv run pytest pipeline/tests -k <name>`, `pnpm --dir web test`, how to run one test), repo map, the boundaries in 11.6, legacy patterns not to copy (root HTML pages), decisions not visible in code. No ALL-CAPS emphasis. Update it whenever a correction has to be given twice. |
+| `docs/overhaul-plan.md` | This document: the "why" and the product spec. Agents read the relevant section, not all of it, per task. |
+| `docs/features.json` | The feature list (11.3). The single source of truth for what is done. |
+| `docs/progress.md` | Append-only log: date, session goal, what changed, evidence (commands run + results), open issues, next step. |
+| `init.sh` (+ `init.ps1`) | One command that installs deps, starts local services (`docker compose up`: Postgres/PostGIS, Dagster, API, TiTiler, web dev server) and runs a smoke test. Agents never have to work out how to run the app. |
+| `fixtures/` | Tiny offline test data (1 km² project, 2–3 scenes, < 20 MB) so tests never need network access or credentials. |
+| `docs/adr/` | One short ADR per significant decision, written before or with the change. |
+| `.claude/agents/reviewer.md` | Read-only reviewer subagent (tools: Read, Grep, Glob, Bash for running tests only). |
+| `.claude/settings.json` | Permissions and hooks (11.7). |
+
+### 11.2 Decided vs open
+- **Decided (agents must not change without an ADR approved by Rye):** Dagster, xarray/Dask, COG/Zarr/STAC, Postgres+PostGIS, FastAPI, TiTiler, Terraform on AWS, React+TS+MapLibre on Cloudflare Pages, GitHub Actions, the product IDs and the EP-IMPACT method. These are chosen on purpose because they are the skills the target jobs ask for.
+- **Open (agent picks, records in an ADR):** chart library (Observable Plot vs ECharts), CSS approach, STAC loader (odc-stac vs stackstac), ORM vs raw SQL, test helpers, internal module structure.
+- If an agent believes a decided item is wrong, it stops and writes the case in `docs/progress.md` instead of changing course.
+
+### 11.3 Feature list format
+Each milestone is broken into features of roughly one session each (2–4 hours of agent work). Stored as JSON (agents are less likely to rewrite JSON than Markdown):
+```json
+{
+  "id": "M1-07",
+  "milestone": "M1",
+  "title": "Sentinel-2 cloud/shadow masking asset",
+  "depends_on": ["M1-05"],
+  "acceptance": [
+    "Asset `s2_masked` masks SCL classes 3, 8, 9, 10, 11 (shadow, cloud medium/high, cirrus, snow)",
+    "Writes masked-fraction per scene to the `scene_qa` table",
+    "Unit test on fixtures/s2_small passes with expected masked fraction 0.42 ± 0.01",
+    "Asset check fails when valid fraction < 0.30 and blocks `ndvi_monthly`"
+  ],
+  "must_not": [
+    "No gap filling or interpolation",
+    "No network calls in tests"
+  ],
+  "verify": "uv run pytest pipeline/tests/test_masking.py -v && uv run dagster asset materialize --select s2_masked -m earthpulse_pipeline --partition fixture",
+  "passes": false,
+  "evidence": ""
+}
+```
+Rules: an agent may only change `passes` and `evidence`. Never delete or weaken an acceptance criterion or a test to make it pass; if a criterion is wrong, flag it in `progress.md` for Rye. `passes: true` requires the `verify` command's output pasted (or summarized with exit codes) in `evidence`. UI features need a Playwright test or screenshot as evidence, not just unit tests.
+
+The first task of each milestone is for an agent to draft that milestone's feature list from sections 3–8; **Rye reviews and edits it before any code is written** (Plan Mode / read-only).
+
+### 11.4 Session routine
+**Start:** read `CLAUDE.md`, the tail of `docs/progress.md`, `git log -10`, and `docs/features.json`; run `./init.sh` and confirm the smoke test passes (fix a broken baseline before anything new); pick the highest-priority unblocked feature with `passes: false`; state the plan in 3–6 lines.
+**Work:** one feature per session. Write or extend the test first where practical. Keep diffs focused on that feature.
+**End:** run the feature's `verify` and the full fast test suite; update `features.json` and `progress.md`; commit on a feature branch with a descriptive message; open a PR. The tree must be left in a clean, runnable state. If the feature isn't finished, say so plainly in `progress.md`, with what's left.
+Start a fresh session (or `/clear`) between features. After two failed corrections on the same issue, stop, clear, and rewrite the prompt with what was learned.
+
+### 11.5 Review and evaluation (separate from the builder)
+- **Code review:** every PR gets a pass from the read-only reviewer subagent checking the diff against the feature's acceptance and must-not lists, tests, and this plan's guardrails. Tell it to skip style nits and report concrete defects with file:line.
+- **UI evaluation:** at the end of each UI milestone, an evaluator agent drives the running app with Playwright like a user and grades it against a rubric with hard thresholds:
+  - Functionality (every acceptance flow works; empty/loading/error states present)
+  - Data honesty (gaps visible, units/dates/sources on every number, CIs shown)
+  - Design quality and originality (coherent visual identity fitting EarthPulse; penalize generic template look: default gradients, card soup, stock hero sections)
+  - Craft (alignment, spacing, contrast, responsiveness, keyboard navigation, Lighthouse ≥ 90)
+  Any criterion below threshold fails the milestone. Calibrate the evaluator once with an example of a good and a bad screen; read its logs early, since evaluators tend to talk themselves into approving real bugs.
+- **Science review:** agents can produce plausible but wrong science. Method changes in EP-IMPACT, validation, or EP-TILL need Rye's sign-off, a written rationale, and a test on synthetic data with a known answer (e.g., inject a +0.05 NDVI effect into fixture data and confirm the estimator recovers it within its CI; confirm placebo runs return ~0).
+- **Human gate before merge to `main`:** Rye approves. Deploys and `terraform apply` happen only from `main`.
+
+### 11.6 Boundaries
+- **Always:** run tests before claiming done; keep secrets out of the repo; use fixtures in tests; record decisions in ADRs; show evidence.
+- **Ask Rye first:** `terraform apply`; anything that creates AWS spend above the budget alarm; deleting S3 data or DB tables; adding a paid service or new cloud provider; changing a decided item (11.2); changing a product's algorithm or version; publishing anything under Rye's name (blog posts, LinkedIn).
+- **Never:** commit credentials or `.env`; edit or delete tests/golden files to make them pass; mark a feature passing without evidence; push directly to `main`; fabricate validation numbers or labels; interpolate over data gaps silently.
+
+### 11.7 Deterministic enforcement (don't rely on prompts alone)
+- `.claude/settings.json` permissions: deny reading `.env*` and `infra/**/*.tfvars`; ask before `git push`, `terraform apply`, `aws s3 rm`, `wrangler deploy`.
+- Hooks: format on edit (ruff/prettier); a Stop hook that runs `ruff check`, `mypy` on changed packages and the fast test suite, and blocks finishing on failure.
+- CI required checks and branch protection mirror the same rules, so nothing merges that skips them.
+- Unattended or headless runs (`claude -p`) use narrow `--allowedTools`, `--max-turns`, and `--max-budget-usd`, and only ever produce PRs.
+
+### 11.8 Parallel work
+Safe to parallelize across separate areas with git worktrees (one agent on `web/`, one on `pipeline/`, one on `infra/`). Never two agents on the same files. Start with two at a time. Cross-area contracts (API schema, STAC metadata fields, table schemas) are defined first in a shared file and changed only by PR.
+
+### 11.9 What Rye must own personally
+EarthPulse is a portfolio piece; interviewers will ask Rye to explain and extend it. Building it with agents is itself a strength (Rye's resume already leads with agentic AI development), but only if Rye can defend every part. Rule:
+- Rye writes or rewrites by hand: the ADRs, the EP-IMPACT method and its synthetic-data test, the EP-TILL evaluation design and model card, the validation reports' conclusions, and at least one pipeline stage end to end (suggest masking + compositing) and one Terraform module.
+- For every other merged feature, Rye can explain what it does, why, and how it's tested, and could rebuild it. If not, ask the agent to walk through it before merging.
+- Keep a short "built with agents" note in the README describing the workflow (feature list, reviewer, evaluator, gates). Hiring managers increasingly want exactly this skill.
+
+---
+
+## 12. Scale assessment: production patterns on a small project
+
+Several choices (Dagster, Dask, Zarr, PostGIS on RDS, Terraform with two environments, ECS services, AWS Batch, latency SLOs, a published STAC catalog) are built for larger data than 21 projects. That is intentional: they are what the target jobs use. Here is what it costs and how to keep it honest.
+
+### 12.1 Actual data size
+- Monitoring (21 projects, ~100 km² each, 10 m Sentinel-2, a handful of indices, monthly composites, 10 years): about **1–3 GB per project, ~20–60 GB total**, plus temporary raw caches. One laptop could process this; Dask and a cloud orchestrator are not required for it.
+- Hydrology (`sim/`): small; a few watersheds of DEMs and daily time series.
+- **Tillage capstone is the real big-data job**: one Corn Belt state (Iowa ≈ 145,000 km²) at 10 m is ≈ 1.45 billion pixels per scene date; a season of Sentinel-1 and Sentinel-2 is **terabytes of reads**. Here chunked Dask processing, batch compute, Zarr, and cost tracking are genuinely needed.
+
+### 12.2 Implications
+| Choice | Benefit | Cost / risk at this scale | Keep it honest by |
+|---|---|---|---|
+| Dagster orchestration | Lineage, asset checks, schedules: exactly the "orchestration + data quality" story | Another service to run; learning curve | Run it locally first; in the cloud run only the daemon + scheduled jobs |
+| Dask + Zarr | Required for the tillage capstone; named skills | Overhead and debugging complexity on small jobs; can be slower than plain NumPy | Use Dask only where chunks exceed memory; benchmark both ways and write it up |
+| Postgres + PostGIS on RDS | Named skill; spatial SQL | ~$15/mo for modest data; backups/upgrades to manage | Start with DuckDB + GeoParquet on S3 in M1; move to PostGIS in M2 behind the same interface; ADR records the trade-off |
+| ECS Fargate always-on services (API, TiTiler, Dagster) | Realistic production deployment | ~$30–70/mo if all run 24/7 | Scale API and TiTiler to Lambda (Mangum, TiTiler's Lambda build) or scale-to-zero; run Dagster jobs as scheduled tasks |
+| Terraform with dev + prod | Named skill; realistic | Two environments ≈ double cost and drift | One cloud env (prod) + local docker compose as "dev" |
+| AWS Batch / Spot | Needed for tillage backfills | Unneeded for monitoring | Add in M7, not M2 |
+| Latency / throughput SLOs | Muon-style operations story | Nightly updates are plenty for users | Keep the targets as engineering exercises; don't page yourself at night |
+| Published STAC catalog | Interoperability; named skill | Little | Keep |
+| Monitoring + on-call | Strong interview stories | Alert fatigue while working full time | Email alerts only, daily digest; incident log for real failures |
+
+**Bottom line:**
+- **Cost:** about $40–80/month in full production mode vs under $10/month in a serverless/scale-to-zero mode. Set the AWS Budget alarm before deploying.
+- **Time:** the production pieces roughly double the effort of M2–M4 compared with a simple static-plus-functions build; the learning and resume value is the point.
+- **Maintenance:** more parts to keep alive while employed. Use scale-to-zero, email digests, and dependency updates via Dependabot to keep upkeep under an hour a week.
+- **Perception:** interviewers may ask "isn't this over-engineered for 21 sites?" The right answer, ready in the ADRs: "Yes for monitoring; I built it at production grade on purpose to practice the patterns, measured the overhead, and the tillage capstone (terabytes over a state) is where those patterns pay for themselves. Here's what I'd strip out if this were a small product." That self-awareness is a strength.
+
+### 12.3 Two deployment profiles
+- **Lean (default until M6):** docker compose locally; in AWS: S3 + DuckDB/GeoParquet or a single small RDS, API and TiTiler on Lambda, Dagster jobs as scheduled ECS tasks, one environment. Target < $15/mo.
+- **Full (M7 tillage runs):** add AWS Batch on Spot with Dask workers for state-scale processing, turned on for the run and torn down after; budget per run estimated in advance and recorded.
+
+---
+
+## Sources for section 11
+- Anthropic, [Effective harnesses for long-running agents](https://anthropic.com/engineering/effective-harnesses-for-long-running-agents)
+- Anthropic, [Harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps)
+- Claude Code docs, [Best practices](https://code.claude.com/docs/en/best-practices)
+- Addy Osmani, [How to write a good spec for AI agents](https://addyosmani.com/blog/good-spec/)
+- GitHub, [Spec Kit](https://github.github.com/spec-kit/)
