@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EarthPulse Explore</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F6F3}
+a{color:#0B5D56}a:hover{color:#073F3A}
+button{font-family:inherit}
+input[type=range]{accent-color:#0B5D56}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #12201C; background: #F4F6F3; min-height: 100vh; display: flex; flex-direction: column">
+
+  <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 28px; background: #FFFFFF; border-bottom: 1px solid #DDE3DC">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="none" stroke="#0B5D56" stroke-width="2"></circle><path d="M4 15 C 9 9, 13 21, 18 13 S 24 11, 25 13" fill="none" stroke="#0B5D56" stroke-width="2" stroke-linecap="round"></path></svg>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.01em">EarthPulse</span>
+    </div>
+    <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px">
+      <a href="#" style="padding: 10px 14px; border-radius: 8px; background: #E3EEEA; color: #0B5D56; font-weight: 600; text-decoration: none; font-size: 14px">Explore</a>
+      <a href="Report.dc.html" style="padding: 10px 14px; border-radius: 8px; color: #33433E; text-decoration: none; font-size: 14px">Reports</a>
+      <a href="Watershed.dc.html" style="padding: 10px 14px; border-radius: 8px; color: #33433E; text-decoration: none; font-size: 14px">Watersheds</a>
+      <a href="#" style="padding: 10px 14px; border-radius: 8px; color: #33433E; text-decoration: none; font-size: 14px">Products &amp; methods</a>
+      <a href="#" style="padding: 10px 14px; border-radius: 8px; color: #33433E; text-decoration: none; font-size: 14px">Status</a>
+      <a href="#" style="padding: 10px 14px; border-radius: 8px; color: #33433E; text-decoration: none; font-size: 14px">Stories</a>
+    </nav>
+    <a href="#" style="padding: 10px 16px; border-radius: 8px; background: #0B5D56; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 14px">Request a report</a>
+  </header>
+
+  <section aria-label="What EarthPulse shows" style="display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: space-between; padding: 16px 28px; background: #0F2A24; color: #F1F6F3">
+    <div style="display: flex; flex-direction: column; gap: 4px; max-width: 820px">
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">Local action. Local results. Checked from space.</span>
+      <span style="font-size: 14px; color: #C9DDD5">Evidence that regenerating land changes how it holds water and heat, measured against similar land nearby with free public satellite data anyone can re-check.</span>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px">
+      <span style="padding: 6px 10px; border-radius: 999px; border: 1px solid #4F7468">Data: NASA · USGS · ESA Copernicus</span>
+      <a href="#" style="padding: 6px 10px; border-radius: 999px; border: 1px solid #4F7468; color: #F1F6F3">How it works</a>
+    </div>
+  </section>
+
+  <div style="display: flex; flex-wrap: wrap; flex: 1">
+
+    <aside style="flex: 1 1 340px; max-width: 420px; min-width: 300px; background: #FFFFFF; border-right: 1px solid #DDE3DC; padding: 20px; display: flex; flex-direction: column; gap: 16px; box-sizing: border-box">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <label for="search" style="font-size: 12px; font-weight: 600; color: #4A5A55; text-transform: uppercase; letter-spacing: 0.06em">Find a project</label>
+        <input id="search" type="search" placeholder="Name, place or practice" style="height: 44px; border: 1px solid #C9D2CB; border-radius: 8px; padding: 0 12px; font-size: 15px; font-family: inherit">
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px" role="group" aria-label="Practice filter">
+        <button style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #0B5D56; background: #E3EEEA; color: #0B5D56; font-size: 13px; font-weight: 600">All practices</button>
+        <button style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #C9D2CB; background: #FFFFFF; color: #33433E; font-size: 13px">Grazing</button>
+        <button style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #C9D2CB; background: #FFFFFF; color: #33433E; font-size: 13px">Cover crops</button>
+        <button style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #C9D2CB; background: #FFFFFF; color: #33433E; font-size: 13px">Water harvesting</button>
+        <button style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #C9D2CB; background: #FFFFFF; color: #33433E; font-size: 13px">Reforestation</button>
+      </div>
+      <p style="margin: 0; font-size: 13px; color: #5A6A65">{{count}} projects · sample data for this concept</p>
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <sc-for list="{{projects}}" as="p" hint-placeholder-count="5">
+          <button onClick="{{p.pick}}" style="{{p.cardStyle}}">
+            <span style="display: flex; justify-content: space-between; gap: 8px; align-items: baseline">
+              <span style="font-weight: 600; font-size: 15px; color: #12201C">{{p.name}}</span>
+              <span style="font-size: 12px; color: #5A6A65">{{p.region}}</span>
+            </span>
+            <span style="font-size: 13px; color: #4A5A55">{{p.practice}} · since {{p.start}}</span>
+            <span style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
+              <span style="{{p.badgeStyle}}">{{p.badge}}</span>
+              <span style="font-size: 12px; color: #4A5A55">{{p.headline}}</span>
+            </span>
+          </button>
+        </sc-for>
+      </div>
+    </aside>
+
+    <main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 14px 20px; background: #FFFFFF; border-bottom: 1px solid #DDE3DC">
+        <div style="display: flex; flex-wrap: wrap; gap: 6px" role="group" aria-label="Map layer">
+          <sc-for list="{{layers}}" as="l" hint-placeholder-count="6">
+            <button onClick="{{l.pick}}" style="{{l.style}}">{{l.label}}</button>
+          </sc-for>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px">
+          <label for="year" style="font-size: 13px; color: #4A5A55">Month</label>
+          <input id="year" type="range" min="2012" max="2025" value="{{year}}" onInput="{{setYear}}" style="width: 220px">
+          <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 15px; min-width: 72px">Jun {{year}}</span>
+        </div>
+      </div>
+
+      <div style="position: relative; flex: 1; min-height: 640px; background: #DCE5DA; overflow: hidden">
+        <svg viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true">
+          <rect width="1000" height="640" fill="{{layerTint}}"></rect>
+          <path d="M0 470 C 160 430, 260 520, 420 480 S 700 410, 1000 450 L 1000 640 L 0 640 Z" fill="#C5D6E3"></path>
+          <path d="M60 120 C 200 60, 340 180, 480 120 S 760 40, 940 130" fill="none" stroke="#B9C9B4" stroke-width="1.5"></path>
+          <path d="M40 200 C 210 140, 330 260, 500 200 S 780 120, 970 210" fill="none" stroke="#B9C9B4" stroke-width="1.5"></path>
+          <path d="M20 290 C 190 230, 350 340, 520 280 S 800 200, 990 300" fill="none" stroke="#B9C9B4" stroke-width="1.5"></path>
+          <path d="M30 380 C 200 330, 360 420, 540 370 S 820 300, 980 390" fill="none" stroke="#B9C9B4" stroke-width="1.5"></path>
+          <path d="M300 0 C 320 120, 280 220, 340 330 S 380 460, 360 640" fill="none" stroke="#8FB3CC" stroke-width="3"></path>
+        </svg>
+
+        <sc-for list="{{projects}}" as="p" hint-placeholder-count="5">
+          <button onClick="{{p.pick}}" aria-label="{{p.name}}" style="{{p.pinStyle}}">
+            <span style="width: 12px; height: 12px; border-radius: 999px; background: #FFFFFF; display: block"></span>
+          </button>
+        </sc-for>
+
+        <div style="position: absolute; left: 20px; bottom: 20px; background: #FFFFFF; border-radius: 10px; padding: 12px 14px; box-shadow: 0 2px 10px rgba(18,32,28,0.12); display: flex; flex-direction: column; gap: 6px; min-width: 220px">
+          <span style="font-size: 12px; font-weight: 600; color: #4A5A55; text-transform: uppercase; letter-spacing: 0.06em">{{layerLabel}}</span>
+          <div style="height: 10px; border-radius: 4px; background: linear-gradient(90deg, {{rampA}}, {{rampB}}, {{rampC}})"></div>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; color: #4A5A55"><span>{{rampLo}}</span><span>{{rampHi}}</span></div>
+          <span style="font-size: 11px; color: #5A6A65">{{layerSource}}</span>
+        </div>
+
+        <sc-if value="{{hasSel}}" hint-placeholder-val="{{ true }}">
+          <section aria-label="Selected project" style="position: absolute; right: 20px; top: 20px; width: 340px; max-width: calc(100% - 40px); background: #FFFFFF; border-radius: 12px; box-shadow: 0 4px 18px rgba(18,32,28,0.16); overflow: hidden">
+            <div style="height: 96px; background: #CFE0D2; position: relative">
+              <svg viewBox="0 0 340 96" preserveAspectRatio="none" style="width: 100%; height: 100%; display: block" aria-hidden="true"><path d="M0 70 C 80 40, 160 90, 240 50 S 320 40, 340 45 L 340 96 L 0 96 Z" fill="#A9C7AE"></path><path d="M60 20 L 210 14 L 250 70 L 90 80 Z" fill="none" stroke="#0B5D56" stroke-width="2" stroke-dasharray="5 4"></path></svg>
+            </div>
+            <div style="padding: 16px; display: flex; flex-direction: column; gap: 10px">
+              <div>
+                <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px">{{sel.name}}</h2>
+                <p style="margin: 4px 0 0; font-size: 13px; color: #4A5A55">{{sel.region}} · {{sel.practice}} · {{sel.area}}</p>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+                <sc-for list="{{sel.stats}}" as="s" hint-placeholder-count="4">
+                  <div style="background: #F4F6F3; border-radius: 8px; padding: 10px">
+                    <div style="font-size: 12px; color: #4A5A55">{{s.k}}</div>
+                    <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px">{{s.v}}</div>
+                    <div style="font-size: 11px; color: #5A6A65">{{s.ci}}</div>
+                  </div>
+                </sc-for>
+              </div>
+              <p style="margin: 0; font-size: 12px; color: #5A6A65">Effect vs matched nearby land since {{sel.start}}. 90% intervals. Sample numbers.</p>
+              <a href="Report.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 8px; background: #0B5D56; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 14px">Open impact report</a>
+            </div>
+          </section>
+        </sc-if>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sel: 'a', layer: 'ndvi', year: 2025 };
+  }
+  renderVals() {
+    var self = this;
+    var data = [
+      { id: 'a', name: 'Sample Ranch A', region: 'Texas, US', practice: 'Adaptive grazing', start: '2016', area: '1,240 ha', x: 58, y: 38, badge: 'Report ready', ok: true, headline: 'Greenness +0.05, soil moisture +2.1%',
+        stats: [ { k: 'Vegetation (NDVI)', v: '+0.05', ci: '0.02 to 0.08' }, { k: 'Surface temp', v: '−0.8 °C', ci: '−1.3 to −0.3' }, { k: 'Evapotranspiration', v: '+6%', ci: '1% to 11%' }, { k: 'Soil moisture', v: '+2.1%', ci: '−0.4% to 4.6%' } ] },
+      { id: 'b', name: 'Sample Orchard B', region: 'California, US', practice: 'Cover crops + compost', start: '2018', area: '85 ha', x: 22, y: 30, badge: 'Report ready', ok: true, headline: 'Greenness +0.03, surface temp −0.5 °C',
+        stats: [ { k: 'Vegetation (NDVI)', v: '+0.03', ci: '0.00 to 0.06' }, { k: 'Surface temp', v: '−0.5 °C', ci: '−0.9 to −0.1' }, { k: 'Evapotranspiration', v: '+3%', ci: '−2% to 8%' }, { k: 'Soil moisture', v: 'n/a', ci: 'too small for 9 km data' } ] },
+      { id: 'c', name: 'Sample Farm C', region: 'Georgia, US', practice: 'Rotational grazing', start: '2012', area: '1,300 ha', x: 74, y: 56, badge: 'Watershed tier', ok: true, headline: 'Gauge downstream; detectability check run',
+        stats: [ { k: 'Vegetation (NDVI)', v: '+0.04', ci: '0.01 to 0.07' }, { k: 'Surface temp', v: '−0.6 °C', ci: '−1.0 to −0.2' }, { k: 'Evapotranspiration', v: '+5%', ci: '0% to 10%' }, { k: 'Baseflow index', v: 'see watershed', ci: '' } ] },
+      { id: 'd', name: 'Sample Site D', region: 'Kenya', practice: 'Half-moon water harvesting', start: '2019', area: '600 ha', x: 44, y: 66, badge: 'Monitoring only', ok: false, headline: 'Too few years since start for an estimate',
+        stats: [ { k: 'Vegetation (NDVI)', v: 'pending', ci: 'needs 3+ yrs after' }, { k: 'Surface temp', v: 'pending', ci: '' }, { k: 'Evapotranspiration', v: 'pending', ci: '' }, { k: 'Soil moisture', v: 'pending', ci: '' } ] },
+      { id: 'e', name: 'Sample Terraces E', region: 'Shaanxi, China', practice: 'Terracing + revegetation', start: '1999', area: '35,000 ha', x: 84, y: 24, badge: 'Report ready', ok: true, headline: 'Greenness +0.12, ET +14%',
+        stats: [ { k: 'Vegetation (NDVI)', v: '+0.12', ci: '0.09 to 0.15' }, { k: 'Surface temp', v: '−1.4 °C', ci: '−1.9 to −0.9' }, { k: 'Evapotranspiration', v: '+14%', ci: '9% to 19%' }, { k: 'Soil moisture', v: '−1.0%', ci: '−2.9% to 0.9%' } ] }
+    ];
+    var projects = data.map(function (p) {
+      var on = p.id === self.state.sel;
+      return Object.assign({}, p, {
+        pick: function () { self.setState({ sel: p.id }); },
+        cardStyle: 'text-align: left; display: flex; flex-direction: column; gap: 6px; width: 100%; padding: 14px; border-radius: 10px; cursor: pointer; font-family: inherit; ' + (on ? 'border: 2px solid #0B5D56; background: #F0F7F4;' : 'border: 1px solid #DDE3DC; background: #FFFFFF;'),
+        badgeStyle: 'font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; ' + (p.ok ? 'background: #DCEFE8; color: #0B5D56;' : 'background: #FBEBDD; color: #8A3B0B;'),
+        pinStyle: 'position: absolute; left: ' + p.x + '%; top: ' + p.y + '%; transform: translate(-50%, -50%); width: ' + (on ? 44 : 32) + 'px; height: ' + (on ? 44 : 32) + 'px; border-radius: 999px; border: 3px solid #FFFFFF; background: ' + (on ? '#C2410C' : '#0B5D56') + '; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 8px rgba(18,32,28,0.3); padding: 0'
+      });
+    });
+    var sel = projects.filter(function (p) { return p.on || p.id === self.state.sel; })[0];
+    var L = {
+      ndvi: { label: 'Vegetation (NDVI)', tint: '#D6E6D2', a: '#F2EAD3', b: '#9CC48F', c: '#2F6B3A', lo: '0.0', hi: '0.9', src: 'Sentinel-2 + Landsat (HLS), monthly median · EP-VEG v1.2' },
+      lst: { label: 'Surface temperature', tint: '#EADFD3', a: '#2B5C8A', b: '#F3E3C3', c: '#B4441C', lo: '10 °C', hi: '50 °C', src: 'Landsat thermal + MODIS · EP-LST v1.0' },
+      et: { label: 'Evapotranspiration', tint: '#D7E3E6', a: '#F3EEDF', b: '#86B9C7', c: '#1F5A78', lo: '0 mm', hi: '180 mm/mo', src: 'OpenET (US) / MOD16 · EP-ET v1.0' },
+      sm: { label: 'Soil moisture', tint: '#DCE2E9', a: '#E9DCC3', b: '#8FB0CF', c: '#244E86', lo: '0.05', hi: '0.45 m³/m³', src: 'SMAP L4, 9 km · EP-SM v1.0' },
+      rain: { label: 'Precipitation', tint: '#E0E5EC', a: '#F4F4F1', b: '#9FB6D8', c: '#28417A', lo: '0 mm', hi: '250 mm/mo', src: 'GPM IMERG Final · EP-PRECIP v1.0' },
+      cover: { label: 'Land cover', tint: '#DDE5D8', a: '#E9D9A6', b: '#8DBB7A', c: '#3E6E8E', lo: 'crop', hi: 'water', src: 'ESA WorldCover 2021' }
+    };
+    var order = ['ndvi', 'lst', 'et', 'sm', 'rain', 'cover'];
+    var layers = order.map(function (k) {
+      var on = self.state.layer === k;
+      return { label: L[k].label, pick: function () { self.setState({ layer: k }); },
+        style: 'min-height: 40px; padding: 0 12px; border-radius: 8px; font-size: 13px; cursor: pointer; ' + (on ? 'border: 1px solid #0B5D56; background: #0B5D56; color: #FFFFFF; font-weight: 600;' : 'border: 1px solid #C9D2CB; background: #FFFFFF; color: #33433E;') };
+    });
+    var cur = L[self.state.layer];
+    return {
+      projects: projects, count: projects.length, sel: sel, hasSel: !!sel, layers: layers,
+      layerLabel: cur.label, layerTint: cur.tint, rampA: cur.a, rampB: cur.b, rampC: cur.c, rampLo: cur.lo, rampHi: cur.hi, layerSource: cur.src,
+      year: self.state.year,
+      setYear: function (e) { self.setState({ year: Number(e.target.value) }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Regeneration Impact Report</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F6F3}
+a{color:#0B5D56}a:hover{color:#073F3A}
+button{font-family:inherit}
+input[type=range]{accent-color:#0B5D56}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #12201C; background: #F4F6F3; min-height: 100vh">
+
+  <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 28px; background: #FFFFFF; border-bottom: 1px solid #DDE3DC">
+    <a href="Main.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #12201C">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="none" stroke="#0B5D56" stroke-width="2"></circle><path d="M4 15 C 9 9, 13 21, 18 13 S 24 11, 25 13" fill="none" stroke="#0B5D56" stroke-width="2" stroke-linecap="round"></path></svg>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">EarthPulse</span>
+    </a>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px">
+      <a href="#" style="display: flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid #C9D2CB; border-radius: 8px; background: #FFFFFF; color: #12201C; text-decoration: none; font-size: 14px">Download PDF</a>
+      <a href="#" style="display: flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid #C9D2CB; border-radius: 8px; background: #FFFFFF; color: #12201C; text-decoration: none; font-size: 14px">Data (CSV)</a>
+      <a href="#" style="display: flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid #C9D2CB; border-radius: 8px; background: #FFFFFF; color: #12201C; text-decoration: none; font-size: 14px">STAC items</a>
+      <a href="#" style="display: flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 8px; background: #0B5D56; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 600">Share report</a>
+    </div>
+  </header>
+
+  <div style="max-width: 1240px; margin: 0 auto; padding: 28px 24px 64px; display: flex; flex-direction: column; gap: 28px">
+
+    <section aria-label="Project" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: flex-end">
+      <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+        <nav aria-label="Breadcrumb" style="font-size: 13px; color: #4A5A55"><a href="Main.dc.html">Explore</a> / Reports / Sample Ranch A</nav>
+        <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; letter-spacing: -0.02em; line-height: 1.1">Sample Ranch A · Regeneration Impact Report</h1>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px">
+          <span style="padding: 5px 10px; border-radius: 999px; background: #FFFFFF; border: 1px solid #DDE3DC">Texas Hill Country, US</span>
+          <span style="padding: 5px 10px; border-radius: 999px; background: #FFFFFF; border: 1px solid #DDE3DC">Adaptive grazing + keyline water design</span>
+          <span style="padding: 5px 10px; border-radius: 999px; background: #FFFFFF; border: 1px solid #DDE3DC">Started Mar 2016</span>
+          <span style="padding: 5px 10px; border-radius: 999px; background: #FFFFFF; border: 1px solid #DDE3DC">1,240 ha</span>
+          <span style="padding: 5px 10px; border-radius: 999px; background: #DCEFE8; color: #0B5D56; font-weight: 600">Boundary: surveyed polygon</span>
+        </div>
+      </div>
+      <div style="font-size: 12px; color: #4A5A55; text-align: right; line-height: 1.6">Report v1.0 · generated 1 Dec 2026<br>Method EP-IMPACT v0.9 · data through Oct 2026<br><span style="color: #8A3B0B; font-weight: 600">Sample data for design review, not a real result</span></div>
+    </section>
+
+    <section aria-label="Why this report exists" style="background: #0F2A24; color: #F1F6F3; border-radius: 14px; padding: 22px 24px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between">
+      <div style="display: flex; flex-direction: column; gap: 6px; max-width: 760px">
+        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.01em">Local action. Local results. Checked from space.</span>
+        <span style="font-size: 15px; color: #C9DDD5">If you care about climate outcomes, this is evidence that working one piece of land well changes how that land holds water and heat, measured with independent public satellite data that anyone can re-check.</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <span style="padding: 6px 10px; border-radius: 999px; border: 1px solid #4F7468; font-size: 13px">NASA</span>
+        <span style="padding: 6px 10px; border-radius: 999px; border: 1px solid #4F7468; font-size: 13px">USGS</span>
+        <span style="padding: 6px 10px; border-radius: 999px; border: 1px solid #4F7468; font-size: 13px">ESA Copernicus</span>
+        <span style="padding: 6px 10px; border-radius: 999px; border: 1px solid #4F7468; font-size: 13px">Open data, open methods</span>
+      </div>
+    </section>
+
+    <section aria-label="Summary" style="background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 20px">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 12px; font-weight: 600; color: #4A5A55; text-transform: uppercase; letter-spacing: 0.06em">The short answer</span>
+        <p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; line-height: 1.35; max-width: 980px">Since grazing changed in 2016, this land has stayed greener and cooler than matched nearby land under the same weather, and it now returns more water to the air through plants. A soil-moisture gain is likely but not yet certain.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+        <sc-for list="{{cards}}" as="c" hint-placeholder-count="4">
+          <button onClick="{{c.pick}}" style="{{c.style}}">
+            <span style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+              <span style="font-size: 13px; font-weight: 600; color: #33433E">{{c.label}}</span>
+              <span style="{{c.badgeStyle}}">{{c.badge}}</span>
+            </span>
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 600; letter-spacing: -0.01em">{{c.effect}}</span>
+            <span style="font-size: 13px; color: #4A5A55">90% interval {{c.ci}}</span>
+            <span style="font-size: 12px; color: #5A6A65">{{c.plain}}</span>
+            <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #33433E; padding-top: 6px; border-top: 1px solid #EEF1ED">
+              <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="2.5" fill="none" stroke="#0B5D56" stroke-width="1.5"></circle><path d="M1.5 7 C 3 4, 11 4, 12.5 7" fill="none" stroke="#0B5D56" stroke-width="1.2"></path></svg>
+              {{c.src}}
+            </span>
+          </button>
+        </sc-for>
+      </div>
+    </section>
+
+    <section aria-label="Time series" style="background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center">
+        <div>
+          <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">{{v.label}} over time</h2>
+          <p style="margin: 4px 0 0; font-size: 14px; color: #4A5A55">{{v.sentence}}</p>
+        </div>
+        <div role="group" aria-label="Chart view" style="display: flex; border: 1px solid #C9D2CB; border-radius: 8px; overflow: hidden">
+          <button onClick="{{showBoth}}" style="{{bothStyle}}">Project vs control</button>
+          <button onClick="{{showEffect}}" style="{{effectStyle}}">Effect (difference)</button>
+        </div>
+      </div>
+
+      <sc-if value="{{modeBoth}}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; color: #33433E">
+          <span style="display: flex; align-items: center; gap: 8px"><span style="width: 22px; height: 3px; background: #1D4ED8; display: block"></span>This project (monthly median)</span>
+          <span style="display: flex; align-items: center; gap: 8px"><span style="width: 22px; height: 0; border-top: 3px dashed #C2410C; display: block"></span>Matched nearby land (412 pixels)</span>
+          <span style="display: flex; align-items: center; gap: 8px"><span style="width: 2px; height: 14px; background: #12201C; display: block"></span>Grazing change, Mar 2016</span>
+          <span style="display: flex; align-items: center; gap: 8px"><span style="width: 14px; height: 10px; background: #E7EAE6; display: block"></span>Gap (too cloudy)</span>
+        </div>
+      </sc-if>
+      <sc-if value="{{modeEffect}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; color: #33433E">
+          <span style="display: flex; align-items: center; gap: 8px"><span style="width: 22px; height: 3px; background: #0B5D56; display: block"></span>Yearly effect (project minus control, change from before)</span>
+          <span style="display: flex; align-items: center; gap: 8px"><span style="width: 22px; height: 10px; background: #CBE5DD; display: block"></span>90% interval</span>
+          <span style="display: flex; align-items: center; gap: 8px"><span style="width: 22px; height: 0; border-top: 1px solid #12201C; display: block"></span>No effect</span>
+        </div>
+      </sc-if>
+
+      <div style="display: flex; gap: 10px">
+        <div style="display: flex; flex-direction: column; justify-content: space-between; font-size: 12px; color: #4A5A55; text-align: right; width: 52px; padding: 2px 0 26px">
+          <span>{{yHi}}</span><span>{{yMid}}</span><span>{{yLo}}</span>
+        </div>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+          <svg viewBox="0 0 1000 300" preserveAspectRatio="none" role="img" aria-label="{{chartLabel}}" style="width: 100%; height: 300px; display: block; background: #FAFBF9; border-radius: 8px">
+            <line x1="0" y1="75" x2="1000" y2="75" stroke="#E3E8E2" stroke-width="1"></line>
+            <line x1="0" y1="150" x2="1000" y2="150" stroke="#E3E8E2" stroke-width="1"></line>
+            <line x1="0" y1="225" x2="1000" y2="225" stroke="#E3E8E2" stroke-width="1"></line>
+            <rect x="{{gapX}}" y="0" width="{{gapW}}" height="300" fill="#E7EAE6"></rect>
+            <sc-if value="{{modeBoth}}" hint-placeholder-val="{{ true }}">
+              <path d="{{ctrlPath}}" fill="none" stroke="#C2410C" stroke-width="2" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"></path>
+              <path d="{{projPath}}" fill="none" stroke="#1D4ED8" stroke-width="2.2" vector-effect="non-scaling-stroke"></path>
+            </sc-if>
+            <sc-if value="{{modeEffect}}" hint-placeholder-val="{{ false }}">
+              <path d="{{bandPath}}" fill="#CBE5DD"></path>
+              <line x1="0" y1="{{zeroY}}" x2="1000" y2="{{zeroY}}" stroke="#12201C" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+              <path d="{{effPath}}" fill="none" stroke="#0B5D56" stroke-width="2.5" vector-effect="non-scaling-stroke"></path>
+            </sc-if>
+            <line x1="{{interX}}" y1="0" x2="{{interX}}" y2="300" stroke="#12201C" stroke-width="1.5" vector-effect="non-scaling-stroke"></line>
+          </svg>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; color: #4A5A55">
+            <span>2012</span><span>2014</span><span>2016</span><span>2018</span><span>2020</span><span>2022</span><span>2024</span><span>2026</span>
+          </div>
+        </div>
+      </div>
+      <p style="margin: 0; font-size: 12px; color: #5A6A65">{{v.source}}. Cloudy months are left as gaps, never filled in.</p>
+    </section>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 20px">
+
+      <section aria-label="Before and after" style="background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+        <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">See the change</h2>
+        <p style="margin: 0; font-size: 14px; color: #4A5A55">Drag to compare June greenness before (2015) and after (2025). Dashed line is the project boundary; the ring is the matched-control search area.</p>
+        <div style="position: relative; height: 300px; border-radius: 10px; overflow: hidden; background: #E8DDBF">
+          <svg viewBox="0 0 500 300" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true">
+            <rect width="500" height="300" fill="#E2D6B0"></rect>
+            <path d="M0 210 C 90 180, 170 240, 260 200 S 420 170, 500 190 L 500 300 L 0 300 Z" fill="#CDBF8F"></path>
+            <ellipse cx="250" cy="150" rx="120" ry="80" fill="#C9C28C"></ellipse>
+          </svg>
+          <div style="position: absolute; top: 0; left: 0; bottom: 0; width: {{swipe}}%; overflow: hidden">
+            <svg viewBox="0 0 500 300" preserveAspectRatio="none" style="position: absolute; top: 0; left: 0; height: 300px; width: {{swipeInv}}%" aria-hidden="true">
+              <rect width="500" height="300" fill="#C9D9A8"></rect>
+              <path d="M0 210 C 90 180, 170 240, 260 200 S 420 170, 500 190 L 500 300 L 0 300 Z" fill="#B7C98E"></path>
+              <ellipse cx="250" cy="150" rx="120" ry="80" fill="#6E9F5B"></ellipse>
+            </svg>
+          </div>
+          <svg viewBox="0 0 500 300" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true">
+            <ellipse cx="250" cy="150" rx="215" ry="135" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="3 6"></ellipse>
+            <path d="M150 95 L 330 80 L 370 200 L 170 225 Z" fill="none" stroke="#12201C" stroke-width="2" stroke-dasharray="7 5"></path>
+          </svg>
+          <div style="position: absolute; top: 0; bottom: 0; left: {{swipe}}%; width: 3px; background: #FFFFFF; box-shadow: 0 0 6px rgba(0,0,0,0.35)"></div>
+          <span style="position: absolute; left: 12px; top: 12px; background: rgba(18,32,28,0.78); color: #FFFFFF; font-size: 12px; padding: 4px 8px; border-radius: 6px">After · Jun 2025</span>
+          <span style="position: absolute; right: 12px; top: 12px; background: rgba(18,32,28,0.78); color: #FFFFFF; font-size: 12px; padding: 4px 8px; border-radius: 6px">Before · Jun 2015</span>
+        </div>
+        <label for="swipe" style="font-size: 13px; color: #4A5A55">Compare position</label>
+        <input id="swipe" type="range" min="0" max="100" value="{{swipe}}" onInput="{{setSwipe}}">
+      </section>
+
+      <section aria-label="Can you trust this" style="background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+        <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Can you trust this?</h2>
+        <p style="margin: 0; font-size: 14px; color: #4A5A55">Four checks run on every estimate. A failed check is shown, not hidden.</p>
+        <sc-for list="{{checks}}" as="k" hint-placeholder-count="4">
+          <div style="display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: 10px; background: #F4F6F3">
+            <span style="{{k.dotStyle}}">{{k.mark}}</span>
+            <div style="display: flex; flex-direction: column; gap: 3px">
+              <span style="font-weight: 600; font-size: 14px">{{k.title}}</span>
+              <span style="font-size: 13px; color: #4A5A55">{{k.text}}</span>
+            </div>
+          </div>
+        </sc-for>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 13px; font-weight: 600">Placebo test: real effect vs 500 fake projects nearby</span>
+          <svg viewBox="0 0 400 110" role="img" aria-label="Histogram of placebo effects centered near zero, with the real effect far to the right" style="width: 100%; height: 110px; display: block">
+            <sc-for list="{{bars}}" as="b" hint-placeholder-count="15">
+              <rect x="{{b.x}}" y="{{b.y}}" width="22" height="{{b.h}}" fill="#B8C4BD"></rect>
+            </sc-for>
+            <line x1="352" y1="8" x2="352" y2="100" stroke="#0B5D56" stroke-width="3"></line>
+            <line x1="0" y1="100" x2="400" y2="100" stroke="#8C9A94" stroke-width="1"></line>
+          </svg>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; color: #4A5A55"><span>Fake-project effects (gray)</span><span style="color: #0B5D56; font-weight: 600">This project (green line), higher than 99% of fakes</span></div>
+        </div>
+      </section>
+    </div>
+
+    <section aria-label="Where the data comes from" style="background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 6px; max-width: 900px">
+        <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Where the data comes from</h2>
+        <p style="margin: 0; font-size: 14px; color: #4A5A55">Every number here is computed from free, public satellite and ground records run by space and science agencies. Nothing comes from the project owner, so the result doesn't depend on trusting them. Anyone can download the same inputs and re-run the method.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px">
+        <sc-for list="{{sources}}" as="s" hint-placeholder-count="6">
+          <article style="border: 1px solid #DDE3DC; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+            <div style="display: flex; justify-content: space-between; gap: 8px; align-items: baseline">
+              <h3 style="margin: 0; font-size: 16px">{{s.name}}</h3>
+              <span style="font-size: 12px; color: #4A5A55; white-space: nowrap">{{s.agency}}</span>
+            </div>
+            <p style="margin: 0; font-size: 13px; color: #33433E">{{s.what}}</p>
+            <dl style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font-size: 12px">
+              <dt style="color: #5A6A65">Detail</dt><dd style="margin: 0">{{s.res}}</dd>
+              <dt style="color: #5A6A65">How often</dt><dd style="margin: 0">{{s.revisit}}</dd>
+              <dt style="color: #5A6A65">Used for</dt><dd style="margin: 0">{{s.use}}</dd>
+            </dl>
+            <a href="#" style="font-size: 13px; margin-top: auto">{{s.link}}</a>
+          </article>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; padding: 14px 16px; border-radius: 10px; background: #F4F6F3; font-size: 13px; color: #33433E">
+        <span style="font-weight: 600">Checked against the ground</span>
+        <span>Soil moisture vs USDA SCAN stations: error 0.04 m³/m³</span>
+        <span>Evapotranspiration vs AmeriFlux towers: error 11 mm/month</span>
+        <a href="#">Validation report</a>
+      </div>
+    </section>
+
+    <section aria-label="Methods" style="background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center">
+        <div>
+          <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">How this was measured</h2>
+          <p style="margin: 4px 0 0; font-size: 14px; color: #4A5A55">Matched-control difference-in-differences with bootstrap intervals. Full detail in the methods documents.</p>
+        </div>
+        <button onClick="{{toggleMethods}}" aria-expanded="{{methodsOpen}}" style="min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #0B5D56; background: #FFFFFF; color: #0B5D56; font-weight: 600; font-size: 14px; cursor: pointer">{{methodsLabel}}</button>
+      </div>
+      <ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #33433E">
+        <li>Find similar land: 412 pixels within 2–25 km with the same land cover, soil, slope, rainfall and pre-2016 greenness trend.</li>
+        <li>Compare change: how much the project changed after March 2016, minus how much the matched land changed over the same months.</li>
+        <li>Put error bars on it: resample by year and area 1,000 times for 90% intervals.</li>
+        <li>Try to break it: check pre-2016 trends, fake start dates, fake projects, and different search areas.</li>
+      </ol>
+      <sc-if value="{{methodsOpenBool}}" hint-placeholder-val="{{ false }}">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; padding-top: 6px">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <h3 style="margin: 0; font-size: 15px">How similar is the comparison land?</h3>
+            <div style="overflow-x: auto">
+              <table style="width: 100%; border-collapse: collapse; font-size: 13px">
+                <thead><tr style="text-align: left; color: #4A5A55"><th style="padding: 8px; border-bottom: 1px solid #DDE3DC">Variable</th><th style="padding: 8px; border-bottom: 1px solid #DDE3DC">Before matching</th><th style="padding: 8px; border-bottom: 1px solid #DDE3DC">After matching</th></tr></thead>
+                <tbody>
+                  <sc-for list="{{balance}}" as="r" hint-placeholder-count="6">
+                    <tr><td style="padding: 8px; border-bottom: 1px solid #EEF1ED">{{r.k}}</td><td style="padding: 8px; border-bottom: 1px solid #EEF1ED">{{r.before}}</td><td style="padding: 8px; border-bottom: 1px solid #EEF1ED; font-weight: 600">{{r.after}}</td></tr>
+                  </sc-for>
+                </tbody>
+              </table>
+            </div>
+            <p style="margin: 0; font-size: 12px; color: #5A6A65">Standardized mean difference; under 0.10 counts as well matched.</p>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <h3 style="margin: 0; font-size: 15px">Data used</h3>
+            <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #33433E">
+              <li>Vegetation: Sentinel-2 + Landsat (HLS v2.0), 30 m, EP-VEG v1.2</li>
+              <li>Surface temperature: Landsat Collection 2 thermal, EP-LST v1.0</li>
+              <li>Evapotranspiration: OpenET ensemble, 30 m monthly, EP-ET v1.0</li>
+              <li>Soil moisture: SMAP L4, 9 km, EP-SM v1.0</li>
+              <li>Rainfall: GPM IMERG Final, EP-PRECIP v1.0</li>
+              <li>Matching layers: ESA WorldCover, Copernicus DEM, SSURGO</li>
+            </ul>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px">
+              <a href="#" style="font-size: 13px">EP-IMPACT methods (ATBD)</a>
+              <a href="#" style="font-size: 13px">Validation report</a>
+              <a href="#" style="font-size: 13px">Code and version</a>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+    </section>
+
+    <section aria-label="Limits" style="background: #FBF6EF; border: 1px solid #EAD9C2; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">What this report can't tell you</h2>
+      <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #3D3226">
+        <li>Soil moisture comes from 9 km satellite cells, larger than the ranch, so the soil-moisture result blends in neighboring land.</li>
+        <li>Satellites see the surface. Soil carbon below the top few centimeters needs field samples.</li>
+        <li>Matched land is similar but not identical. Other changes that began in 2016 nearby could still affect the result.</li>
+        <li>Effects on the river downstream need the watershed analysis, which starts with a check of whether a change could be seen at all.</li>
+      </ul>
+      <a href="Watershed.dc.html" style="align-self: flex-start; display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 8px; background: #12201C; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 14px">Check the watershed tier</a>
+    </section>
+
+    <section aria-label="The bigger picture" style="background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 6px; max-width: 900px">
+        <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">From one ranch to the bigger picture</h2>
+        <p style="margin: 0; font-size: 14px; color: #4A5A55">Each report uses the same method, so results add up. Together they become evidence for scaling the work: regional programs, watershed funding, conservation policy.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
+        <div style="background: #F4F6F3; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 12px; color: #4A5A55">This project</span>
+          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">1 site · 1,240 ha</span>
+          <span style="font-size: 13px; color: #33433E">Greener, cooler, more water used by plants</span>
+        </div>
+        <div style="background: #F4F6F3; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 12px; color: #4A5A55">Central Texas grazing projects</span>
+          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">[N] sites · [AREA] ha</span>
+          <span style="font-size: 13px; color: #33433E">Pooled effect across sites, with spread</span>
+        </div>
+        <div style="background: #F4F6F3; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 12px; color: #4A5A55">If the practice scaled up</span>
+          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">Scenario, modeled</span>
+          <span style="font-size: 13px; color: #33433E">Basin-wide water effects, labeled as a projection</span>
+        </div>
+      </div>
+      <p style="margin: 0; font-size: 12px; color: #5A6A65">Measured results and modeled scenarios are always kept visibly separate.</p>
+    </section>
+
+    <footer style="font-size: 12px; color: #5A6A65; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px">
+      <span>Cite as: EarthPulse (2026). Regeneration Impact Report: Sample Ranch A, v1.0.</span>
+      <span>Every number on this page links to its source data and method version.</span>
+    </footer>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2350}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { v: 'ndvi', mode: 'both', swipe: 50, methods: false };
+  }
+  renderVals() {
+    var self = this;
+    var V = {
+      ndvi: { label: 'Vegetation greenness (NDVI)', short: 'Vegetation', base: 0.42, amp: 0.14, eff: 0.05, lo: 0.2, hi: 0.8, ciLo: 0.02, ciHi: 0.08, fmt: 2, unit: '', badge: 'Checks passed', ok: true,
+        effect: '+0.05', ci: '+0.02 to +0.08', plain: 'Greener than matched land, mostly in dry months',
+        sentence: 'The project tracked its neighbors until 2016, then pulled ahead, most of all in late summer.', source: 'Sentinel-2 + Landsat (HLS v2.0), monthly median over the project polygon' },
+      lst: { label: 'Surface temperature', short: 'Surface temp', base: 31, amp: 9, eff: -0.8, lo: 16, hi: 46, ciLo: -1.3, ciHi: -0.3, fmt: 1, unit: ' °C', badge: 'Checks passed', ok: true,
+        effect: '−0.8 °C', ci: '−1.3 to −0.3 °C', plain: 'Cooler ground in summer afternoons',
+        sentence: 'More plant cover shades the soil; the cooling is largest in July and August.', source: 'Landsat Collection 2 surface temperature, clear-sky scenes' },
+      et: { label: 'Evapotranspiration', short: 'Evapotranspiration', base: 62, amp: 38, eff: 4, lo: 0, hi: 140, ciLo: 1, ciHi: 11, fmt: 0, unit: ' mm', badge: 'Checks passed', ok: true,
+        effect: '+6%', ci: '+1% to +11%', plain: 'More water moving through plants',
+        sentence: 'Plants are using more water, a sign that more rain is staying in the soil long enough to be used.', source: 'OpenET ensemble, 30 m monthly' },
+      sm: { label: 'Soil moisture', short: 'Soil moisture', base: 0.21, amp: 0.06, eff: 0.005, lo: 0.08, hi: 0.36, ciLo: -0.4, ciHi: 4.6, fmt: 2, unit: '', badge: 'Uncertain', ok: false,
+        effect: '+2.1%', ci: '−0.4% to +4.6%', plain: 'Likely wetter, but the interval crosses zero',
+        sentence: 'Satellite soil-moisture cells are 9 km wide, larger than the ranch, so this signal is diluted.', source: 'SMAP L4 root-zone soil moisture, 9 km' }
+    };
+    var order = ['ndvi', 'lst', 'et', 'sm'];
+    var cur = V[self.state.v];
+    var cards = order.map(function (k) {
+      var c = V[k]; var on = self.state.v === k;
+      var srcs = { ndvi: 'Sentinel-2 + Landsat · ESA, NASA/USGS', lst: 'Landsat thermal · NASA/USGS', et: 'OpenET (Landsat-based) · NASA', sm: 'SMAP satellite · NASA' };
+      return { label: c.short, effect: c.effect, ci: c.ci, plain: c.plain, badge: c.badge, src: srcs[k],
+        pick: function () { self.setState({ v: k }); },
+        badgeStyle: 'font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; ' + (c.ok ? 'background: #DCEFE8; color: #0B5D56;' : 'background: #FBEBDD; color: #8A3B0B;'),
+        style: 'text-align: left; display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 12px; cursor: pointer; font-family: inherit; color: #12201C; ' + (on ? 'border: 2px solid #0B5D56; background: #F0F7F4;' : 'border: 1px solid #DDE3DC; background: #FFFFFF;') };
+    });
+    var N = 168, inter = 50;
+    function noise(i, s) { return Math.sin(i * 1.7 + s) * 0.5 + Math.sin(i * 0.37 + s * 2) * 0.35 + Math.sin(i * 3.1 + s) * 0.15; }
+    function yOf(val) { return 300 - (val - cur.lo) / (cur.hi - cur.lo) * 300; }
+    function xOf(i) { return i / (N - 1) * 1000; }
+    var proj = '', ctrl = '', penP = false, penC = false;
+    var gapStart = 92, gapEnd = 96;
+    for (var i = 0; i < N; i++) {
+      var season = Math.sin((i % 12) / 12 * Math.PI * 2 - 1.2);
+      var drought = (i > 112 && i < 124) ? -0.6 : 0;
+      var c = cur.base + cur.amp * (season + drought * 0.8) + cur.amp * 0.18 * noise(i, 1);
+      var ramp = i < inter ? 0 : Math.min(1, (i - inter) / 30);
+      var dryBoost = season < 0 ? 1.4 : 0.7;
+      var p = c + cur.amp * 0.12 * noise(i, 4) + cur.eff * ramp * dryBoost;
+      if (i >= gapStart && i <= gapEnd) { penP = false; penC = false; continue; }
+      proj += (penP ? ' L ' : ' M ') + xOf(i).toFixed(1) + ' ' + yOf(p).toFixed(1); penP = true;
+      ctrl += (penC ? ' L ' : ' M ') + xOf(i).toFixed(1) + ' ' + yOf(c).toFixed(1); penC = true;
+    }
+    var eLo = Math.min(cur.ciLo, 0) * 1.6 - Math.abs(cur.ciHi) * 0.3, eHi = Math.max(cur.ciHi, 0) * 1.4 + Math.abs(cur.ciLo) * 0.2;
+    var span = eHi - eLo; if (span === 0) span = 1;
+    function yE(val) { return 300 - (val - eLo) / span * 300; }
+    var mid = (cur.ciLo + cur.ciHi) / 2, half = (cur.ciHi - cur.ciLo) / 2;
+    var effPts = [], upper = [], lower = [];
+    for (var y = 0; y < 14; y++) {
+      var x = (y + 0.5) / 14 * 1000;
+      var r = y < 4 ? 0 : Math.min(1, (y - 3) / 3);
+      var e = mid * r + half * 0.35 * Math.sin(y * 2.3);
+      var w = half * (y < 4 ? 0.8 : 1 + (y > 11 ? 0.4 : 0));
+      effPts.push(x.toFixed(1) + ' ' + yE(e).toFixed(1));
+      upper.push(x.toFixed(1) + ' ' + yE(e + w).toFixed(1));
+      lower.unshift(x.toFixed(1) + ' ' + yE(e - w).toFixed(1));
+    }
+    var both = self.state.mode === 'both';
+    var hi = both ? cur.hi : eHi, lo = both ? cur.lo : eLo;
+    var f = function (n) { return (Math.round(n * Math.pow(10, cur.fmt)) / Math.pow(10, cur.fmt)).toFixed(cur.fmt); };
+    var tab = function (on) { return 'min-height: 40px; padding: 0 14px; border: none; font-size: 13px; cursor: pointer; ' + (on ? 'background: #0B5D56; color: #FFFFFF; font-weight: 600;' : 'background: #FFFFFF; color: #33433E;'); };
+    var hist = [2, 5, 11, 22, 41, 66, 88, 96, 80, 55, 30, 14, 6, 3, 1];
+    var bars = hist.map(function (h, j) { return { x: 12 + j * 22, y: 100 - h, h: h }; });
+    var checks = [
+      { title: 'Before 2016, project and control moved together', text: 'Pre-trend difference ' + (cur.ok ? 'not significant (p = 0.64)' : 'small (p = 0.31)') + '.', ok: true },
+      { title: 'Fake start dates show no effect', text: 'Moving the start to 2013 or 2014 gives effects near zero.', ok: true },
+      { title: 'Fake projects nearby show no effect', text: 'The real effect is larger than 99% of 500 placebo projects.', ok: cur.ok },
+      { title: 'Result holds with different search areas', text: cur.ok ? 'Estimate stays within its interval for 5 to 25 km rings.' : 'Interval crosses zero for the 5 km ring.', ok: cur.ok }
+    ].map(function (k) {
+      return Object.assign(k, { mark: k.ok ? '✓' : '!', dotStyle: 'flex: none; width: 26px; height: 26px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; ' + (k.ok ? 'background: #0B5D56; color: #FFFFFF;' : 'background: #C2410C; color: #FFFFFF;') });
+    });
+    var balance = [
+      { k: 'Elevation', before: '0.41', after: '0.04' }, { k: 'Slope', before: '0.28', after: '0.03' },
+      { k: 'Soil texture', before: '0.35', after: '0.06' }, { k: 'Mean rainfall', before: '0.22', after: '0.02' },
+      { k: 'Land cover', before: '0.18', after: '0.00' }, { k: 'Pre-2016 greenness trend', before: '0.47', after: '0.05' }
+    ];
+    var sources = [
+      { name: 'Sentinel-2', agency: 'ESA Copernicus', what: 'Color and infrared images of the surface; shows how green and dense plants are.', res: '10–20 m pixels', revisit: 'Every ~5 days', use: 'Vegetation greenness', link: 'About Sentinel-2' },
+      { name: 'Landsat 8 and 9', agency: 'NASA / USGS', what: 'Images plus thermal infrared, continuous record back to the 1980s for long before-and-after comparisons.', res: '30 m (thermal 100 m)', revisit: 'Every ~8 days combined', use: 'Greenness, surface temperature', link: 'About Landsat' },
+      { name: 'OpenET', agency: 'NASA-led consortium', what: 'Estimates of water leaving the land through plants and soil, built from Landsat and weather data.', res: '30 m', revisit: 'Monthly', use: 'Evapotranspiration', link: 'About OpenET' },
+      { name: 'SMAP', agency: 'NASA', what: 'Microwave measurements of how wet the top layer of soil is, through clouds.', res: '9 km cells', revisit: 'Daily', use: 'Soil moisture', link: 'About SMAP' },
+      { name: 'GPM IMERG', agency: 'NASA / JAXA', what: 'Rainfall from a fleet of satellites, so wet and dry years are accounted for.', res: '~10 km', revisit: 'Every 30 minutes', use: 'Rainfall context', link: 'About GPM' },
+      { name: 'Matching layers', agency: 'ESA, USDA, Copernicus', what: 'Land cover (WorldCover), elevation (Copernicus DEM) and soils (SSURGO), used to find truly similar comparison land.', res: '10–30 m', revisit: 'Static', use: 'Choosing comparison land', link: 'About the matching layers' }
+    ];
+    return {
+      sources: sources,
+      cards: cards, v: cur,
+      modeBoth: both, modeEffect: !both,
+      showBoth: function () { self.setState({ mode: 'both' }); }, showEffect: function () { self.setState({ mode: 'effect' }); },
+      bothStyle: tab(both), effectStyle: tab(!both),
+      projPath: proj, ctrlPath: ctrl,
+      effPath: 'M ' + effPts.join(' L '), bandPath: 'M ' + upper.join(' L ') + ' L ' + lower.join(' L ') + ' Z',
+      zeroY: yE(0).toFixed(1),
+      interX: (inter / (N - 1) * 1000).toFixed(1),
+      gapX: xOf(gapStart).toFixed(1), gapW: (xOf(gapEnd) - xOf(gapStart)).toFixed(1),
+      yHi: both ? f(hi) + cur.unit : (cur.v === 'sm' ? '' : '') + hi.toFixed(2),
+      yMid: both ? f((hi + lo) / 2) + cur.unit : ((hi + lo) / 2).toFixed(2),
+      yLo: both ? f(lo) + cur.unit : lo.toFixed(2),
+      chartLabel: cur.label + ': ' + (both ? 'project and matched control monthly series, 2012 to 2026' : 'yearly effect with 90% interval') + '. ' + cur.sentence,
+      swipe: self.state.swipe, swipeInv: self.state.swipe > 0 ? (10000 / self.state.swipe).toFixed(1) : 100,
+      setSwipe: function (e) { self.setState({ swipe: Number(e.target.value) }); },
+      checks: checks, bars: bars, balance: balance,
+      toggleMethods: function () { self.setState({ methods: !self.state.methods }); },
+      methodsOpen: self.state.methods ? 'true' : 'false', methodsOpenBool: self.state.methods,
+      methodsLabel: self.state.methods ? 'Hide details' : 'Show matching and data details'
+    };
+  }
+}
+</script>
+</body>
+</html>

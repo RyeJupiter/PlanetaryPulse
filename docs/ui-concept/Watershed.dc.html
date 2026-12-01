@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watershed tier: detectability check</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F6F3}
+a{color:#0B5D56}a:hover{color:#073F3A}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #12201C; background: #F4F6F3; min-height: 100vh">
+
+  <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 28px; background: #FFFFFF; border-bottom: 1px solid #DDE3DC">
+    <a href="Main.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #12201C">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="none" stroke="#0B5D56" stroke-width="2"></circle><path d="M4 15 C 9 9, 13 21, 18 13 S 24 11, 25 13" fill="none" stroke="#0B5D56" stroke-width="2" stroke-linecap="round"></path></svg>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">EarthPulse</span>
+    </a>
+    <a href="Report.dc.html" style="font-size: 14px">Back to the field-scale report</a>
+  </header>
+
+  <div style="max-width: 1240px; margin: 0 auto; padding: 28px 24px 64px; display: flex; flex-direction: column; gap: 24px">
+
+    <section style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: flex-end">
+      <div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+        <span style="font-size: 12px; font-weight: 600; color: #4A5A55; text-transform: uppercase; letter-spacing: 0.06em">Watershed tier</span>
+        <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 38px; letter-spacing: -0.02em; line-height: 1.1">Could the river show it? We check before we claim.</h1>
+        <p style="margin: 0; font-size: 15px; color: #33433E">A ranch is often a small part of the land draining to a river gauge, and wet and dry years swing river flow far more than land management does. So every watershed analysis starts by asking how large a change the gauge record could reveal.</p>
+      </div>
+      <div role="group" aria-label="Example case" style="display: flex; border: 1px solid #C9D2CB; border-radius: 8px; overflow: hidden">
+        <button onClick="{{pickA}}" style="{{tabA}}">Sample Farm C (detectable)</button>
+        <button onClick="{{pickB}}" style="{{tabB}}">Sample Ranch A (not detectable)</button>
+      </div>
+    </section>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 20px">
+      <section aria-label="Basin" style="background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+        <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">The basin above the gauge</h2>
+        <div style="position: relative; height: 260px; border-radius: 10px; overflow: hidden; background: #E4EBE1">
+          <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid meet" style="width: 100%; height: 100%; display: block" role="img" aria-label="{{mapLabel}}">
+            <path d="M40 60 C 90 20, 200 20, 300 40 S 380 120, 350 190 S 220 245, 140 225 S 20 140, 40 60 Z" fill="#D3DECF" stroke="#6E8A79" stroke-width="2"></path>
+            <path d="M80 70 C 130 110, 150 140, 200 160 S 280 200, 320 215" fill="none" stroke="#5B8FB9" stroke-width="3"></path>
+            <path d="M200 50 C 205 90, 190 130, 200 160" fill="none" stroke="#5B8FB9" stroke-width="2"></path>
+            <path d="M290 70 C 270 110, 250 150, 255 185" fill="none" stroke="#5B8FB9" stroke-width="2"></path>
+            <path d="{{regenPath}}" fill="#0B5D56" fill-opacity="0.75"></path>
+            <circle cx="320" cy="215" r="8" fill="#C2410C" stroke="#FFFFFF" stroke-width="2"></circle>
+          </svg>
+          <div style="position: absolute; left: 12px; bottom: 12px; background: #FFFFFF; border-radius: 8px; padding: 8px 10px; font-size: 12px; display: flex; flex-direction: column; gap: 4px">
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; background: #0B5D56; display: block"></span>Regenerated land</span>
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 999px; background: #C2410C; display: block"></span>USGS gauge {{c.gauge}}</span>
+          </div>
+        </div>
+        <dl style="margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+          <sc-for list="{{facts}}" as="f" hint-placeholder-count="6">
+            <div style="background: #F4F6F3; border-radius: 8px; padding: 10px">
+              <dt style="font-size: 12px; color: #4A5A55">{{f.k}}</dt>
+              <dd style="margin: 2px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px">{{f.v}}</dd>
+            </div>
+          </sc-for>
+        </dl>
+      </section>
+
+      <section aria-label="Detectability" style="background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+        <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Detectability check</h2>
+        <p style="margin: 0; font-size: 14px; color: #4A5A55">Smallest change in baseflow share the gauge record could reliably show (80% power, 90% confidence), compared with the change we'd expect if the regenerated land behaves like measured regenerative sites.</p>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <div style="position: relative; height: 64px">
+            <div style="position: absolute; left: 0; right: 0; top: 26px; height: 12px; border-radius: 6px; background: #E7EAE6"></div>
+            <div style="{{expectStyle}}"></div>
+            <div style="{{mdcStyle}}"></div>
+            <span style="{{mdcLabelStyle}}">Smallest detectable: {{c.mdc}}</span>
+            <span style="{{expectLabelStyle}}">Expected: {{c.expect}}</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; color: #4A5A55"><span>0 points</span><span>5</span><span>10</span><span>15 points of baseflow share</span></div>
+        </div>
+        <div style="{{verdictStyle}}">
+          <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">{{c.verdict}}</span>
+          <span style="font-size: 14px">{{c.verdictText}}</span>
+        </div>
+      </section>
+    </div>
+
+    <sc-if value="{{isA}}" hint-placeholder-val="{{ true }}">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 20px">
+        <section aria-label="Baseflow" style="background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+          <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Share of river flow from groundwater</h2>
+          <p style="margin: 0; font-size: 14px; color: #4A5A55">Baseflow index by water year, this basin vs a matched neighboring basin with no regeneration. Higher means more rain soaks in and feeds the river slowly.</p>
+          <svg viewBox="0 0 500 220" role="img" aria-label="Baseflow index rises after 2012 in the regenerated basin relative to the comparison basin" style="width: 100%; height: 220px; display: block; background: #FAFBF9; border-radius: 8px">
+            <line x1="0" y1="110" x2="500" y2="110" stroke="#E3E8E2"></line>
+            <line x1="{{interW}}" y1="0" x2="{{interW}}" y2="220" stroke="#12201C" stroke-width="1.5"></line>
+            <path d="{{bfiCtrl}}" fill="none" stroke="#C2410C" stroke-width="2" stroke-dasharray="6 5"></path>
+            <path d="{{bfiProj}}" fill="none" stroke="#1D4ED8" stroke-width="2.4"></path>
+          </svg>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; color: #4A5A55"><span>1996</span><span>2004</span><span>2012</span><span>2020</span><span>2026</span></div>
+          <p style="margin: 0; font-size: 14px"><strong>+6.8 points</strong> baseflow share after 2012 relative to the comparison basin (90% interval +2.9 to +10.6). Sample numbers.</p>
+        </section>
+        <section aria-label="Flood peaks" style="background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+          <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Storm peaks for the same rain</h2>
+          <p style="margin: 0; font-size: 14px; color: #4A5A55">Each dot is a storm. For a given rainfall, peaks after regeneration sit lower, most for common storms and least for the biggest ones.</p>
+          <svg viewBox="0 0 500 220" role="img" aria-label="Scatter of storm rainfall versus peak flow; after-regeneration storms fall below before-regeneration storms at moderate rainfall" style="width: 100%; height: 220px; display: block; background: #FAFBF9; border-radius: 8px">
+            <sc-for list="{{storms}}" as="s" hint-placeholder-count="30">
+              <circle cx="{{s.x}}" cy="{{s.y}}" r="5" fill="{{s.fill}}" stroke="{{s.stroke}}" stroke-width="1.5"></circle>
+            </sc-for>
+          </svg>
+          <div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px">
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 999px; border: 2px solid #C2410C; display: block"></span>Before 2012</span>
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 999px; background: #1D4ED8; display: block"></span>After 2012</span>
+            <span style="color: #4A5A55">x: storm rainfall · y: peak flow</span>
+          </div>
+          <p style="margin: 0; font-size: 14px"><strong>−14%</strong> peak flow for 25–50 mm storms (interval −24% to −4%); no detectable change above 100 mm. Sample numbers.</p>
+        </section>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isB}}" hint-placeholder-val="{{ false }}">
+      <section aria-label="What to do instead" style="background: #FFFFFF; border: 1px solid #DDE3DC; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">What we recommend instead</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px">
+          <div style="background: #F4F6F3; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 600">Rely on the field-scale report</span><span style="font-size: 14px; color: #4A5A55">Vegetation, temperature and evapotranspiration effects are measured on the ranch itself and are already clear.</span></div>
+          <div style="background: #F4F6F3; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 600">Measure a smaller stream</span><span style="font-size: 14px; color: #4A5A55">A low-cost level logger on the creek leaving the ranch would make a change about 20 times easier to see.</span></div>
+          <div style="background: #F4F6F3; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 600">Model the bigger picture, clearly labeled</span><span style="font-size: 14px; color: #4A5A55">Simulate what would happen if 30% of the basin's farmland managed land this way. Shown as a scenario, never as a measured result.</span></div>
+        </div>
+      </section>
+    </sc-if>
+
+    <section style="background: #FBF6EF; border: 1px solid #EAD9C2; border-radius: 14px; padding: 20px 24px; font-size: 14px; color: #3D3226; display: flex; flex-direction: column; gap: 6px">
+      <strong style="font-family: 'Space Grotesk', sans-serif; font-size: 18px">Honest limits</strong>
+      <span>River flow also changes with groundwater pumping, dams and land development; the comparison basin and records of those changes are part of every analysis. Baseflow responds slowly, sometimes over years. All values on this page are sample numbers for design review.</span>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { c: 'a' }; }
+  renderVals() {
+    var self = this;
+    var C = {
+      a: { gauge: '0235xxxx', mdc: '4.1 points', expect: '5–9 points', mdcV: 4.1, eLo: 5, eHi: 9, ok: true,
+        verdict: 'Likely detectable', verdictText: 'The expected change is larger than the smallest change this record can show, so we ran the analysis below.',
+        facts: [ { k: 'Basin area', v: '640 km²' }, { k: 'Regenerated share', v: '22%' }, { k: 'Gauge record', v: '1996–2026' }, { k: 'Years after change', v: '14' }, { k: 'Comparison basin', v: 'matched, 38 km away' }, { k: 'Year-to-year noise', v: 'moderate' } ],
+        regen: 'M90 70 L 200 55 L 230 120 L 120 150 Z M240 80 L 310 70 L 320 140 L 260 150 Z' },
+      b: { gauge: '0817xxxx', mdc: '11.5 points', expect: '0.3–0.8 points', mdcV: 11.5, eLo: 0.3, eHi: 0.8, ok: false,
+        verdict: 'Not detectable at this scale', verdictText: 'The ranch is 2% of the basin. Even a large change on the ranch would be about 15 times smaller than the gauge could reveal.',
+        facts: [ { k: 'Basin area', v: '620 km²' }, { k: 'Regenerated share', v: '2%' }, { k: 'Gauge record', v: '1979–2026' }, { k: 'Years after change', v: '10' }, { k: 'Comparison basin', v: 'none suitable' }, { k: 'Year-to-year noise', v: 'high (flashy)' } ],
+        regen: 'M210 150 L 236 146 L 240 168 L 214 172 Z' }
+    };
+    var c = C[self.state.c];
+    function pct(v) { return Math.min(100, v / 15 * 100); }
+    var tab = function (on) { return 'min-height: 44px; padding: 0 14px; border: none; font-size: 13px; cursor: pointer; ' + (on ? 'background: #0B5D56; color: #FFFFFF; font-weight: 600;' : 'background: #FFFFFF; color: #33433E;'); };
+    var bp = '', bc = '';
+    for (var i = 0; i < 31; i++) {
+      var x = i / 30 * 500;
+      var base = 120 + Math.sin(i * 1.3) * 18 + Math.sin(i * 0.4) * 10;
+      var lift = i > 16 ? Math.min(1, (i - 16) / 5) * 34 : 0;
+      bc += (i ? ' L ' : 'M ') + x.toFixed(1) + ' ' + base.toFixed(1);
+      bp += (i ? ' L ' : 'M ') + x.toFixed(1) + ' ' + (base - 6 - lift + Math.sin(i * 2.1) * 6).toFixed(1);
+    }
+    var storms = [];
+    for (var s = 0; s < 32; s++) {
+      var after = s % 2 === 1;
+      var rain = 30 + ((s * 37) % 100) * 4.2;
+      var peak = 200 - (rain / 470) * 170 - (Math.sin(s * 1.9) * 12);
+      if (after) peak += (rain < 350 ? 22 : 6);
+      storms.push({ x: rain.toFixed(1), y: Math.max(12, peak).toFixed(1), fill: after ? '#1D4ED8' : '#FFFFFF', stroke: after ? '#1D4ED8' : '#C2410C' });
+    }
+    var expL = pct(c.eLo), expR = pct(c.eHi), m = pct(c.mdcV);
+    return {
+      c: c, facts: c.facts, isA: self.state.c === 'a', isB: self.state.c === 'b',
+      pickA: function () { self.setState({ c: 'a' }); }, pickB: function () { self.setState({ c: 'b' }); },
+      tabA: tab(self.state.c === 'a'), tabB: tab(self.state.c === 'b'),
+      regenPath: c.regen,
+      mapLabel: 'Schematic basin map: regenerated land covers ' + c.facts[1].v + ' of the area draining to the gauge',
+      expectStyle: 'position: absolute; top: 22px; height: 20px; border-radius: 6px; background: #0B5D56; left: ' + expL + '%; width: ' + Math.max(1.2, expR - expL) + '%',
+      mdcStyle: 'position: absolute; top: 14px; height: 36px; width: 3px; background: #C2410C; left: ' + m + '%',
+      mdcLabelStyle: 'position: absolute; top: 48px; font-size: 12px; font-weight: 600; color: #8A3B0B; white-space: nowrap; left: ' + Math.min(m, 70) + '%',
+      expectLabelStyle: 'position: absolute; top: 0; font-size: 12px; font-weight: 600; color: #0B5D56; white-space: nowrap; left: ' + Math.min(expL, 75) + '%',
+      verdictStyle: 'display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 10px; ' + (c.ok ? 'background: #DCEFE8; color: #073F3A;' : 'background: #FBEBDD; color: #5C2808;'),
+      interW: (16 / 30 * 500).toFixed(1), bfiProj: bp, bfiCtrl: bc, storms: storms
+    };
+  }
+}
+</script>
+</body>
+</html>
