@@ -1,0 +1,84 @@
+# Planet AI prompt modules. build_prompts.py fills the {placeholders} from projects.geojson.
+# Bump `version` when you change a template's wording, so each saved run shows which wording produced it.
+#
+# Every prompt ends with {format} so answers come back in the same table shape and can be compared.
+
+format: |
+  Answer with a table: date or date range | what you see | where (describe it or give coordinates) | imagery used (product and dates) | confidence (high/medium/low) | how this could be wrong.
+  If the imagery can't answer the question, say so plainly. Don't guess.
+  Then attach before/after images for the clearest change.
+
+modules:
+  locate:
+    version: 1
+    when: always
+    prompt: |
+      Find {name} near {lat}, {lon} ({size}). Show me the area. Can you see where the managed land ends and the surrounding land begins? Describe the boundary and any visible features: fences, terraces, ponds, tree lines, paddock patterns.
+      {format}
+
+  change:
+    version: 1
+    when: always
+    prompt: |
+      At {name} ({lat}, {lon}), how has vegetation changed from {from_year} to now? Compare the same season each year: the wettest month and the driest month, separately. Is the change steady, stepwise, or does it follow rainfall from year to year?
+      {format}
+
+  control:
+    version: 1
+    when: always
+    prompt: |
+      Find 2-3 nearby areas within about 10 km of {name} ({lat}, {lon}) with similar terrain, soils and land use that are NOT under the same management. From {from_year} to now, did they change the same way as {name}, or differently? If {name} looks greener, is it greener in every year or only in wet years?
+      {format}
+
+  date_intervention:
+    version: 1
+    when: no_start_date
+    prompt: |
+      The start date of management changes at {name} ({lat}, {lon}) isn't documented. Look through the archive: when do changes first appear (new structures, a different grazing or mowing pattern, cover between crop rows, the end of bare fallow)? Give the earliest date you can support with imagery.
+      {format}
+
+  water_structures:
+    version: 1
+    when: tag_water
+    prompt: |
+      At {name} ({lat}, {lon}), can you see water-harvesting structures ({structures})? When did each first appear? After rain, does water or green vegetation persist longer behind or below them than on nearby slopes without structures?
+      {format}
+
+  dry_season_green:
+    version: 1
+    when: tag_water
+    prompt: |
+      At {name} ({lat}, {lon}), in the driest month of each year since {from_year}, how much green vegetation or open water remains along drainages, channels and low spots? Compare with similar drainages nearby that have no restoration work.
+      {format}
+
+  bare_ground:
+    version: 1
+    when: tag_grazing
+    prompt: |
+      At {name} ({lat}, {lon}), how has the amount of bare ground changed since {from_year}? Can you see rotational grazing (paddocks grazed at different times, or a moving herd)? Compare with neighboring rangeland or pasture.
+      {format}
+
+  cropland_cover:
+    version: 1
+    when: tag_crop
+    prompt: |
+      At {name} ({lat}, {lon}), between harvest and the next planting each year since {from_year}, is the soil left bare, or covered by cover crops, residue, or grazing between rows? Do you see signs of tillage (fresh, uniform bare soil)? Compare with neighboring fields of the same crop.
+      {format}
+
+  succession:
+    version: 1
+    when: tag_rewild
+    prompt: |
+      At {name} ({lat}, {lon}), how has the mix of open grassland, scrub, trees and wetland changed since {from_year}? Has the river or floodplain changed: new wet areas, channel changes, flooded meadows?
+      {format}
+
+  report:
+    version: 1
+    when: always
+    prompt: |
+      Write a short shareable report on {name} ({lat}, {lon}) covering what changed since {from_year} and how it compares with nearby similar land. Include before/after images. Keep observations separate from interpretation, and list the limits of what imagery alone can show.
+
+notes:
+  pre_archive: "Management started in {start}, before Planet's archive (about 2016). Prompts ask about trends since then, not before vs after. The Landsat/Sentinel pipeline provides the real baseline."
+  big_area: "This project covers a large area ({size}). Choose one village, sub-catchment or property to ask about, and record which one in the run file."
+  approx_pin: "The map pin is approximate. Run 'locate' first and confirm the actual site before asking about change."
