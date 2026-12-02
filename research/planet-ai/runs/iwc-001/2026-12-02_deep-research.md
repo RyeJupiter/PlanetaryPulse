@@ -5,7 +5,7 @@ run_date: 2026-12-02
 tool: Planet AI Deep Research
 tool_version: BETA
 sub_area: Velu village, Koregaon taluka, Satara (17.5779, 74.2575)
-report: private/2026-12-02_deep-research.pdf (gitignored: the report says distribution needs Planet's consent)
+report: private/2026-12-02_deep-research.pdf (personal education only, not for reuse; see private/NOTICE.md)
 ---
 
 ## What it did
