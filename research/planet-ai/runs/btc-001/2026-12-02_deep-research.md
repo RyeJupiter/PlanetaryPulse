@@ -7,11 +7,11 @@ tool: Planet AI Deep Research
 tool_version: BETA
 sub_area: Barton Creek Greenbelt, Austin TX, Loop 360 to Zilker (~30.26, -97.80)
 job_url: https://ai.planet.com/deep-research/VVCl5OeKUURTbUqKbFmE
-report: private/2026-12-02_deep-research.pdf (gitignored: distribution needs Planet's consent)
+report: private/2026-12-02_deep-research.pdf (personal education only, not for reuse; see private/NOTICE.md)
 images: []
 ---
 
-Status: **running** (job page title "Barton Creek Greenbelt Drying Trends"; model shown as Claude).
+Status: **complete** (36 min; final title "Barton Creek Hydrology Attribution Study"; model shown as Claude).
 
 ## Prompt (exactly as sent, copied from the job page)
 
@@ -33,13 +33,24 @@ Investigate whether the Barton Creek Greenbelt in Austin, Texas (roughly Loop 36
 Deliver: a table per gauge per year, charts of dry days and flow-versus-rainfall residuals over time, a stream comparison table, and a ranked attribution (rainfall/drought, heat/evaporation, development, Trinity pumping, Edwards pumping, natural recharge-zone losses) with confidence levels and how each could be wrong. Note any short or missing records plainly.
 ```
 
-## Answer (verbatim, never edited)
+## Answer
 
-pending
+Full report: `private/2026-12-02_deep-research.pdf` (personal education only, not for reuse; see private/NOTICE.md). The job's closing summary, paraphrased:
+
+**Headline: the greenbelt at Loop 360 has always been dry most of the year; recent extremes are mostly drought. Barton Springs is the one place with a clear new low.**
+
+- **Recharge zone (Loop 360 gauge):** zero flow on 225 days/yr (1977–99) vs 251 days/yr (2013–2026), not statistically significant; longest dry run hasn't lengthened. More years dry by 1 April: 9 of 14 since 2013 vs 10 of 23 before 2000.
+- **Upper creek (SH 71):** zero-flow days fell from ~35/yr before 2000 to 0 since 2013, and the low-flow floor rose. Cause unconfirmed (effluent or development runoff possible).
+- **Barton Springs:** days at or below 23 cfs rose from 18/yr (1979–99) to 68/yr (2013–2026). 2025 had the lowest annual mean in the record, 17.3 cfs.
+- **Rainfall vs flow:** with the observed Dripping Springs 6 E gauge, flow per unit rain since 2013 matches the 1985–99 baseline. Rain in 2022–25 was ~29% below normal there; Camp Mabry shows a small extra deficit. ERA5 rejected (~940 mm for 2022 vs 469 mm observed).
+- **Ranked attribution:** 1) rainfall/drought deficit, high; 2) recharge-zone losses, high as a standing cause but not a trend; 3) heat/evaporation, medium-low; 4) Edwards pumping, low-medium; 5) Trinity pumping, low; 6) development, low (impervious cover doubled 2.2% → 4.4%, still small).
+- **Comparison streams:** Onion Creek, Bull Creek, Pedernales and Jacob's Well also have more zero-flow days. Comal and Barton Springs both fell to ~0.42–0.44 of earlier mean flow in 2022–25, so the decline is regional.
+- **Imagery:** the pools (Twin Falls, Sculpture Falls, Campbell's Hole) aren't reliably detectable in 3 m PlanetScope mosaics (narrow, under canopy). Water-index pool mapping not completed.
+- **Not completed:** pumping volumes; Trinity well level trends (retrieved USGS wells are mostly Edwards and end before 2000); wastewater permit volumes; storm-peak/recession test; 1950s drought (Barton Springs daily record starts 1978). Groundwater, pumping and wastewater statements come from search summaries of district pages and are flagged unchecked. Pool locations are geocoder estimates.
 
 ## Claims pulled out → claims.csv
 
-- pending
+- btc-001-C1 to C5
 
 ## My notes
 
