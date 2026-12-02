@@ -1,6 +1,6 @@
 ---
 project_id: wop-001
-status: DRAFT, not yet run
+status: SENT 2026-12-02 as job mgtY6lsdYl1nZMPqgm9S (see 2026-12-02_deep-research-v2.md)
 builds_on: 2026-12-02_deep-research.md (null result; proxy fields, wrong centre)
 parcel_source: parcels.md (Early County qPublic, 2026-12-02)
 ---
