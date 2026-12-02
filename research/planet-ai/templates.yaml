@@ -79,6 +79,6 @@ modules:
       Write a short shareable report on {name} ({lat}, {lon}) covering what changed since {from_year} and how it compares with nearby similar land. Include before/after images. Keep observations separate from interpretation, and list the limits of what imagery alone can show.
 
 notes:
-  pre_archive: "Management started in {start}, before Planet's archive (about 2016). Prompts ask about trends since then, not before vs after. The Landsat/Sentinel pipeline provides the real baseline."
+  pre_archive: "Management started in {start}, before Planet's archive (January 2017 in the Planet AI app). Prompts ask about trends since then, not before vs after. The Landsat/Sentinel pipeline provides the real baseline."
   big_area: "This project covers a large area ({size}). Choose one village, sub-catchment or property to ask about, and record which one in the run file."
   approx_pin: "The map pin is approximate. Run 'locate' first and confirm the actual site before asking about change."

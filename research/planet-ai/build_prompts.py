@@ -12,7 +12,7 @@ import yaml
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 GEOJSON = ROOT / "assets" / "data" / "projects.geojson"
-ARCHIVE_START = 2016  # approximate start of Planet's daily PlanetScope archive
+ARCHIVE_START = 2017  # Planet AI app imagery starts Jan 2017 (pai-001 run, 2026-12-02)
 
 TAGS = {
     "tag_water": {"water-harvesting", "check-dams", "half-moons", "leaky-weirs", "beaver-dam-analog",
